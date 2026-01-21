@@ -1,0 +1,89 @@
+<div class="container my-4 admin-rooms">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold">Manage Rooms</h2>
+    <button class="btn btn-primary" (click)="showAddForm = !showAddForm">
+      <i class="bi" [ngClass]="showAddForm ? 'bi-x-circle' : 'bi-plus-circle'"></i>
+      {{ showAddForm ? 'Cancel' : 'Add New Room' }}
+    </button>
+  </div>
+
+  <!-- Add Room Form -->
+  <div *ngIf="showAddForm" class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h4 class="card-title mb-3">Add Room</h4>
+      <form (ngSubmit)="addRoom()" class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Room Name</label>
+          <input type="text" [(ngModel)]="newRoom.name" name="name" class="form-control" required />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Price per Night</label>
+          <input type="number" [(ngModel)]="newRoom.pricePerNight" name="pricePerNight" class="form-control" required />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Description</label>
+          <textarea [(ngModel)]="newRoom.description" name="description" rows="3" class="form-control"></textarea>
+        </div>
+
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" [(ngModel)]="newRoom.isAvailable" name="isAvailable" />
+            <label class="form-check-label">Available</label>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check-circle"></i> Add Room
+          </button>
+        </div>
+
+        
+      </form>
+    </div>
+  </div>
+
+ 
+
+
+  <!-- Rooms Table -->
+  <div *ngIf="rooms.length > 0 && !isLoading" class="table-responsive">
+    <table class="table table-hover table-striped align-middle shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Price Per Night</th>
+          <th>Available</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let room of rooms">
+          <td>{{ room.id }}</td>
+          <td class="fw-semibold">{{ room.name }}</td>
+          <td>{{ room.description }}</td>
+          <td>{{ room.pricePerNight | currency }}</td>
+          <td>
+            <span class="badge" [ngClass]="room.isAvailable ? 'bg-success' : 'bg-danger'">
+              {{ room.isAvailable ? 'Yes' : 'No' }}
+            </span>
+          </td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteRoom(room.id)">
+              <i class="bi bi-trash"></i> Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && rooms.length === 0" class="alert alert-warning text-center shadow-sm">
+    <i class="bi bi-info-circle"></i> No rooms found.
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-3" id="adminTabs">
+    <li class="nav-item">
+      <a class="nav-link active" data-bs-toggle="tab" href="#rooms">Rooms</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="tab" href="#bookings">Active Bookings</a>
+    </li>
+  </ul>
+
+  <!-- Tab Content -->
+  <div class="tab-content">
+    <!-- Rooms Management -->
+    <div class="tab-pane fade show active" id="rooms">
+      <app-admin-rooms></app-admin-rooms>
+    </div>
+
+    <!-- Active Bookings -->
+    <div class="tab-pane fade" id="bookings">
+      <app-admin-bookings></app-admin-bookings>
+    </div>
+  </div>
+</div>

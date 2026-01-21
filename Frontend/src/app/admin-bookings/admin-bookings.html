@@ -1,0 +1,40 @@
+<h4 class="mb-3">Active Bookings</h4>
+
+<div class="table-responsive">
+  <table class="table table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Room</th>
+        <th>Check In</th>
+        <th>Check Out</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let booking of bookings">
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.user?.name }}</td>
+        <td>{{ booking.roomId }}</td>
+        <td>{{ booking.checkInDate | date }}</td>
+        <td>{{ booking.checkOutDate | date }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+          <button class="btn btn-success btn-sm me-2" 
+                  *ngIf="booking.status === 'Confirmed'" 
+                  (click)="checkIn(booking.id)">
+            Check In
+          </button>
+          <button class="btn btn-warning btn-sm" 
+                  *ngIf="booking.status === 'CheckedIn'" 
+                  (click)="checkOut(booking.id)">
+            Check Out
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

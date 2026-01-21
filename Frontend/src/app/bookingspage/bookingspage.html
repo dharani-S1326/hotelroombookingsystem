@@ -1,0 +1,76 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4 fw-bold text-warning">✨ My Bookings ✨</h2>
+
+<div *ngIf="bookings && bookings.length > 0; else noBookings">
+  <div class="table-responsive shadow-lg rounded">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>#</th>
+          <th>Room</th>
+          <th>Check In</th>
+          <th>Check Out</th>
+          <th>Total Cost</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of bookings; let i = index" class="text-center">
+          <td>{{ i + 1 }}</td>
+          <td>
+            <div class="d-flex align-items-center">
+              <img [src]="getRoomImage(booking.roomId)" alt="Room"
+                   class="rounded me-2" width="60" height="40" />
+              <span class="fw-bold">{{ getRoomName(booking.roomId) }}</span>
+            </div>
+          </td>
+          <td>{{ booking.checkInDate | date:'mediumDate' }}</td>
+          <td>{{ booking.checkOutDate | date:'mediumDate' }}</td>
+          <td class="fw-bold text-success">₹{{ booking.totalCost }}</td>
+          <td>
+  <span class="badge"
+    [ngClass]="{
+      'bg-success': booking.status === 'Confirmed',
+      'bg-warning text-dark': booking.status === 'Pending',
+      'bg-danger': booking.status === 'Cancelled',
+      'bg-primary': booking.status === 'CheckedIn',
+      'bg-secondary': booking.status === 'CheckedOut'
+    }">
+    {{ booking.status }}
+  </span>
+</td>
+
+          <td>
+            <button class="btn btn-outline-danger btn-sm px-3"
+                    (click)="cancelBooking(booking.id)"
+                    [disabled]="booking.status !== 'Confirmed'">
+              ❌ Cancel
+            </button>
+             <button class="btn btn-outline-primary btn-sm px-3 me-2"
+          (click)="checkIn(booking.id)"
+          [disabled]="booking.status !== 'Confirmed'">
+    🏨 Check In
+  </button>
+   <button class="btn btn-outline-secondary btn-sm px-3"
+          (click)="checkOut(booking.id)"
+          [disabled]="booking.status !== 'CheckedIn'">
+    🚪 Check Out
+  </button>
+
+  
+
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #noBookings>
+  <div class="alert alert-info text-center mt-4">
+    You don’t have any bookings yet. <a routerLink="/rooms" class="fw-bold">Book a room now!</a>
+  </div>
+</ng-template>
+

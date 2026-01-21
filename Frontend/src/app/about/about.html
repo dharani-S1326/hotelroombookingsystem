@@ -1,0 +1,163 @@
+<div class="about-container">
+  <h1 class="title"> WELCOME TO <span>STARDUST</span>!</h1>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Luxury Lounge" />
+      <p class="caption">India's Premier Business Club</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Grand Lobby" />
+      <p class="caption">Warmly Welcoming Luminaries</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80" alt="Hotel Exterior" />
+      <p class="caption">Convenient Central Location</p>
+    </div>
+  </div>
+
+  <div class="action">
+    <p class="description">Experience the epitome of luxury. Explore our rooms and book your stay today!</p>
+    <button class="btn btn-primary btn-lg px-5 rounded-pill fw-bold shadow-sm" (click)="exploreRooms()" style="background: linear-gradient(135deg, #ff007f 0%, #7928ca 100%); border: none;">Explore Rooms</button>
+  </div>
+</div>
+
+<!-- Exclusive Offers Section -->
+<div class="offers-container">
+  <h2 class="subtitle">Exclusive Offers & Experiences</h2>
+  <div class="offers">
+    <!-- Offer 1 -->
+    <div class="offer-card">
+      <h3>Festivals of India</h3>
+      <p>
+        From the sweet hope of Navroz to the joyous Divine Arrivals and the floral splendour of Onam, immerse yourself in India’s festive spirit with our specially curated experiences.
+      </p>
+      <div class="actions">
+        <button class="btn-login" (click)="goToLogin()">Login / Join</button>
+        <a href="#" class="more">More Details ›</a>
+      </div>
+    </div>
+
+    <!-- Offer 2 -->
+    <div class="offer-card">
+      <h3>Suite Surprises</h3>
+      <p>
+        Indulge in a stay that goes beyond the ordinary. Experience enhanced comfort, added space, thoughtful touches, and unparalleled service reserved for our suite guests.
+      </p>
+      <div class="actions">
+        <button class="btn-login" (click)="goToLogin()">Login / Join</button>
+        <a href="#" class="more">More Details ›</a>
+      </div>
+    </div>
+
+    <!-- Offer 3 -->
+    <div class="offer-card">
+      <h3>Breakfast Inclusive Rate</h3>
+      <p>
+        Wake up to a symphony of flavours with our delectable breakfast spread. Enjoy seamless internet connectivity and flexible check-in options for a perfect start.
+      </p>
+      <div class="actions">
+        <button class="btn-login" (click)="goToLogin()">Login / Join</button>
+        <a href="#" class="more">More Details ›</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hotel Info -->
+<div class="hotel-info">
+  <h2 class="text-center fw-bold mb-5" style="letter-spacing: -1px; color: #1a202c;">Hotel Information</h2>
+
+  <!-- Notice -->
+  <div class="notice">
+    <strong>Notice:</strong> We are thoughtfully enhancing your future stays. Select rooms are undergoing careful refurbishments until <strong>10th September 2025</strong>. We apologize for any inconvenience as we reimagine our accommodations.
+  </div>
+
+  <div class="info-grid">
+    <!-- Check-in/out -->
+    <div class="info-item">
+      <h6>Check In / Out</h6>
+      <p>Check-in from 2:00 PM<br>Check-out until 12:00 PM</p>
+      
+      <h6 class="mt-4">Rooms & Suites</h6>
+      <p>212 Luxury Rooms and Suites</p>
+
+      <h6 class="mt-4">Temperature</h6>
+      <p>25.8°C (Average)</p>
+    </div>
+
+    <!-- Dining & Wellness -->
+    <div class="info-item">
+      <h6>Dining</h6>
+      <p>1 Signature Bar<br>3 World-Class Restaurants</p>
+
+      <h6 class="mt-4">Wellness</h6>
+      <p>J Wellness Circle<br>Traditional Therapies & Spa</p>
+      
+      <h6 class="mt-4">Tax Info</h6>
+      <p>GSTIN: 33AAACO0728N1ZH</p>
+    </div>
+
+    <!-- Contact -->
+    <div class="info-item">
+      <h6>Contact Us</h6>
+      <p>
+        Mahatma Gandhi Salai,<br>
+        Chennai, 600034, India
+      </p>
+      <p><a href="https://maps.app.goo.gl/EXYTXNKVAJVNDnAE6" style="color: #ff007f; text-decoration: none; font-weight: 600;">View on Map →</a></p>
+      
+      <p class="mt-3">
+        <strong>Email:</strong> stardust0912&#64;gmail.com<br>
+        <strong>Phone:</strong> +91 99887 76655
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<div id="testimonialCarousel" class="carousel slide testimonials-container" data-bs-ride="carousel">
+  <h2 class="subtitle">What Our Guests Say</h2>
+
+  <div class="carousel-inner">
+    <!-- Testimonial 1 -->
+    <div class="carousel-item active text-center">
+      <div class="testimonial">
+        <p class="quote">
+          "StarDust is a haven of luxury and comfort. The staff is incredibly attentive, and the amenities are top-notch. I can't wait to return!"
+        </p>
+        <p class="author">- Priya Sharma</p>
+      </div>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div class="carousel-item text-center">
+      <div class="testimonial">
+        <p class="quote">
+          "An unforgettable experience! The rooms are beautifully designed, and the food is exquisite. Highly recommend for anyone."
+        </p>
+        <p class="author">- Rajesh Kumar</p>
+      </div>
+    </div>
+
+    <!-- Testimonial 3 -->
+    <div class="carousel-item text-center">
+      <div class="testimonial">
+        <p class="quote">
+          "Absolutely stunning ambience and world-class service. Truly a home away from home."
+        </p>
+        <p class="author">- Aisha Verma</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+  </button>
+</div>
+

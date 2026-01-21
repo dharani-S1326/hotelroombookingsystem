@@ -1,0 +1,20 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">
+      <h4>Booking Receipt</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>User:</strong> {{ receipt.userName }}</p>
+      <p><strong>Room ID:</strong> {{ receipt.roomId }}</p>
+      <p><strong>Room Name:</strong> {{ receipt.roomName }}</p>
+      <p><strong>Check-In:</strong> {{ receipt.checkInDate | date }}</p>
+      <p><strong>Check-Out:</strong> {{ receipt.checkOutDate | date }}</p>
+      <p><strong>Total Cost:</strong> {{ receipt.totalCost | currency }}</p>
+    
+    <button class="btn btn-primary mt-3" (click)="downloadPDF()">
+        Download PDF
+      </button>
+    </div>
+  </div>
+</div>
+

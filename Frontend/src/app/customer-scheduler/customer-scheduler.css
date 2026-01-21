@@ -1,0 +1,86 @@
+/* Container around calendar */
+.calendar-wrapper {
+  max-width: 900px; 
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: 0.3s ease-in-out;
+}
+
+.calendar-wrapper:hover {
+  transform: scale(1.01);
+}
+
+/* FullCalendar base */
+:host ::ng-deep .fc {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Toolbar (Month/Week/Day buttons) */
+:host ::ng-deep .fc-toolbar {
+  justify-content: center;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  padding: 12px;
+  border-radius: 10px 10px 0 0;
+  color: white;
+}
+
+:host ::ng-deep .fc-toolbar-title {
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+/* Buttons */
+:host ::ng-deep .fc-button {
+  background: white !important;
+  border: none !important;
+  color: #007bff !important;
+  font-weight: 600;
+  border-radius: 6px !important;
+  margin: 0 5px;
+  transition: all 0.2s ease-in-out;
+}
+
+:host ::ng-deep .fc-button:hover {
+  background: #007bff !important;
+  color: white !important;
+}
+
+/* Calendar Cells */
+:host ::ng-deep .fc-daygrid-day {
+  background: #f9f9f9;
+  transition: background 0.2s ease-in-out;
+}
+
+:host ::ng-deep .fc-daygrid-day:hover {
+  background: #eaf6ff;
+}
+
+/* Events */
+:host ::ng-deep .fc-event {
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 6px;
+}
+
+/* Event Colors by Status */
+:host ::ng-deep .fc-event.Confirmed {
+  background: #28a745 !important; /* green */
+  color: white !important;
+}
+
+:host ::ng-deep .fc-event.Cancelled {
+  background: #dc3545 !important; /* red */
+  color: white !important;
+}
+
+:host ::ng-deep .fc-event.CheckedIn {
+  background: #ffc107 !important; /* yellow */
+  color: black !important;
+}
+

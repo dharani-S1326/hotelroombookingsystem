@@ -1,0 +1,79 @@
+<div class="rooms-container">
+  <h2 class="page-title">Available Rooms</h2>
+
+  <!-- Search Section -->
+  <div class="search-bar">
+    <div class="form-group">
+      <label class="form-label">Check In</label>
+      <input type="date" [(ngModel)]="checkIn" class="search-input" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Check Out</label>
+      <input type="date" [(ngModel)]="checkOut" class="search-input" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Room Type</label>
+      <select [(ngModel)]="selectedType" class="search-input">
+        <option value="">All Types</option>
+        <option value="Single">Single</option>
+        <option value="Double">Double</option>
+        <option value="Suite">Suite</option>
+      </select>
+    </div>
+
+    <button class="btn-search" (click)="searchRooms()">
+      Check Availability
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="loader"></div>
+    <p>Finding the perfect room for you...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && rooms.length === 0" class="empty-state">
+    <h3>No rooms found</h3>
+    <p>Try adjusting your search dates or room type.</p>
+  </div>
+
+  <!-- Rooms Grid -->
+  <div class="rooms-grid" *ngIf="rooms.length > 0">
+    <div class="room-card" *ngFor="let room of rooms">
+      
+      <!-- Image & Badge -->
+      <div class="room-image-container">
+        <span class="room-badge" [ngClass]="room.isAvailable ? 'badge-success' : 'badge-danger'">
+          {{ room.isAvailable ? 'Available' : 'Booked' }}
+        </span>
+        <img 
+          src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80" 
+          class="room-image" 
+          alt="Room View"
+        />
+      </div>
+
+      <!-- Details -->
+      <div class="room-details">
+        <h5 class="room-type">{{ room.type }} Room</h5>
+        
+        <div class="room-price">
+          <span class="price-value">₹{{ room.pricePerNight }}</span>
+          <span class="price-unit">/ night</span>
+        </div>
+
+        <button
+          class="btn-book"
+          [disabled]="!room.isAvailable"
+          (click)="bookRoom(room.id)"
+        >
+          {{ room.isAvailable ? 'Book Now' : 'Unavailable' }}
+        </button>
+      </div>
+    
+    </div>
+  </div>
+</div>
